@@ -60,7 +60,7 @@ conf/guard.sh       封禁巡检（每 2 分钟，由 systemd timer 拉起）
 conf/*.tpl          nginx 片段模板（http{} 与 server{} 两份）
 lib/nginx_attach.py 解析 server{} 块并插入片段（宝塔/原生两种写法都认）
 web/                控制台页面与诱饵页
-tools/              打包与发布脚本
+AGENTS.md           给 AI Agent 的安装契约（怎么装、验什么、不许动什么、怎么回滚）
 ```
 
 ## 安装
@@ -89,7 +89,7 @@ curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0
 ### 方式二：离线包（可交互、可改参数）
 
 ```bash
-# 带版本号的离线包（约 50 KB），先校验再解包
+# 带版本号的离线包（约 78 KB），先校验再解包
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.21.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
