@@ -121,6 +121,16 @@ sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port
 **脚本不会自己改防火墙，也不会碰云安全组**——那两块归你和云控制台管，改了反而可能和宝塔/云厂商既有规则打架。
 本地防火墙放行后外网仍连不上，就是云安全组没放行 TCP 2222 的入方向。
 
+### 方式三：交给 AI Agent，一句话部署
+
+把下面这句原样丢给它（Claude Code、Cursor、Codex、豆包这类能执行命令的客户端都行），它会自己装、自己跑自检、把地址和密码交回来：
+
+> 在这台 Linux 服务器上装 honeypot-kit 蜜罐（假 sshd + HTTP 诱饵 + 自动封禁 + 网页控制台）：执行 `curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.21.sh | sudo bash -s -- --yes --domain auto`，按它打印的 8 项自检逐条核对，再用 `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8092/` 复验面板、未登录访问 `/honeypot/` 必须是 401；最后把控制台入口、账号、密码、SSH 诱饵端口、`ipset list` 里的封禁条数、云安全组要放行的端口和卸载命令一起列给我。
+
+只装 SSH 蜜罐、不挂网站的话，把这句里的 `--domain auto` 换成 `--no-nginx`。
+
+仓库根目录的 [`AGENTS.md`](AGENTS.md) 是给 Agent 看的安装契约：怎么装、装完必须验哪几项、哪些东西不许碰（生产端口、防火墙、云安全组）、失败怎么回滚。读 `AGENTS.md` 的客户端会自动带上这些约束，不用你在 prompt 里重复交代。
+
 ## 挂到已有站点
 
 `install.sh` 会在宝塔的 `/www/server/panel/vhost/nginx`、以及原生 nginx 的 `/etc/nginx/sites-enabled`、`/etc/nginx/conf.d`、`/etc/nginx/sites-available` 里找 `server_name` 命中 `--domain` 的 vhost（Debian/Ubuntu 的站点基本都在 `sites-enabled`，用软链引入，脚本会跟软链读），插入两行 include：
