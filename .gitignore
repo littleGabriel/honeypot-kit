@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.log
+*.tar.gz
+*.sh.tmp
+.ipgeo.json
