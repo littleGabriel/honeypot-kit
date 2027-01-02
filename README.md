@@ -7,12 +7,12 @@
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT Panel](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
 
-当前版本 `1.0.28`  ·  **中文** · [English](README.en.md)
+当前版本 `1.0.29`  ·  **中文** · [English](README.en.md)
 
 ## 安装
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash
 ```
 
 自解压单文件：程序、页面、诱饵全在脚本里，装完即弃临时目录，不额外下载任何东西。
@@ -67,9 +67,9 @@ tar xzf honeypot-kit-1.0.27.tar.gz && cd honeypot-kit && sudo bash install.sh
 三条命令都是同一个入口，不用记实例名（装了多套时会列出名字，加 `--name` 即可）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- uninstall --yes                # 卸载
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- uninstall --keep-data --yes    # 卸载，保留日志与状态
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- upgrade                        # 升级程序，配置和日志不动
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- uninstall --yes                # 卸载
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- uninstall --keep-data --yes    # 卸载，保留日志与状态
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- upgrade                        # 升级程序，配置和日志不动
 ```
 
 装好之后也可以直接跑本地脚本，效果一样：`sudo bash /opt/honeypot/uninstall.sh --yes`。
@@ -92,13 +92,17 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 交给 AI Agent
 
-> 在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），装完自己验一遍，把控制台地址、账号和密码给我。
+把下面整段复制给 Agent：
+
+```
+在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），装完自己验一遍，把控制台地址、账号和密码给我。
+```
 
 只装 SSH 蜜罐就在句尾加「别动 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。
 
 ## 版本
 
-`1.0.28` 精简 README（长段落与历史修复表移出正文，留在 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)）。装到不同机器上踩过的 nginx 兼容坑（宝塔换行写法、备份文件被 include、`client_body_buffer_size` 重复、多实例 log_format 撞名）已在 1.0.15–1.0.19 修完。
+`1.0.29` 精简 README（长段落与历史修复表移出正文，留在 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)）。装到不同机器上踩过的 nginx 兼容坑（宝塔换行写法、备份文件被 include、`client_body_buffer_size` 重复、多实例 log_format 撞名）已在 1.0.15–1.0.19 修完。
 
 ## 许可
 
