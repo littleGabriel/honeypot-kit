@@ -33,12 +33,24 @@ Demo data in the screenshot. Eight KPIs, a world map of sources (24H/7D/30D), to
 
 ## Upgrade / uninstall
 
-Same entry point for all three; no instance name needed — if you have several, they get listed for you:
+One entry point for all three; no instance name needed — if you have several, they get listed:
+
+Uninstall:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes                # uninstall
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes
+```
+
+Uninstall but keep logs and state:
+
+```bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes
+```
+
+Upgrade the program, config and logs untouched:
+
+```bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade
 ```
 
 The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --yes`.

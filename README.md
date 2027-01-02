@@ -33,12 +33,24 @@ curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1
 
 ## 升级 / 卸载
 
-三条命令都是同一个入口，不用记实例名（装了多套时会列出名字，加 `--name` 即可）：
+三条命令同一个入口，不用记实例名（装了多套会列出名字，加 `--name` 即可）。
+
+卸载：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes                # 卸载
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes    # 卸载，保留日志与状态
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade                        # 升级程序，配置和日志不动
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes
+```
+
+卸载但保留日志和状态：
+
+```bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes
+```
+
+升级程序，配置和日志不动：
+
+```bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade
 ```
 
 装好之后也可以直接跑本地脚本，效果一样：`sudo bash /opt/honeypot/uninstall.sh --yes`。
