@@ -7,49 +7,23 @@ No Docker, no extra box, no touching your existing vhosts.
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT Panel](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
 
-Current version `1.0.31`  ·  [中文](README.md) · **English**
+Current version `1.0.32`  ·  [中文](README.md) · **English**
 
 ## Install
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-One line, all defaults (SSH honeypot 2222, panel 127.0.0.1:8092, mounted at `/honeypot/` of the current site). A self-extracting single file: code, pages and decoys are embedded, nothing else is downloaded.
+One line, fully interactive: instance name, SSH port, console port and path, which domain to mount under (Enter = auto-detect the public IP and mount by IP; `-` = no HTTP). Text follows your system locale — English hosts get English; force it with `--lang en`.
 
-To set ports/domain one by one (it asks), use the tarball — also one line:
+**Reachability, before you hit a dead URL:**
 
-```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.31.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
-```
+- Mounted on a site (default, Enter mounts by IP): the console is **reachable from the internet** — `http://IP/honeypot/` or `https://domain/honeypot/`
+- Domain set to `-`: **local only** — the panel binds `127.0.0.1:8092`; tunnel in with `ssh -L 8092:127.0.0.1:8092 root@server`
+- The SSH honeypot (2222 by default) listens publicly either way — that is the point of it
 
-**Reachability depends on which one you run:**
-
-- The two commands above (no `--no-nginx`): the console is mounted through nginx and is **reachable from the internet** — `http://IP/honeypot/` or `https://domain/honeypot/`.
-- With `--no-nginx` (or `-` at the domain prompt): **local only** — the panel binds `127.0.0.1:8092`; from outside, tunnel in with `ssh -L 8092:127.0.0.1:8092 root@server` and open `http://127.0.0.1:8092/`.
-- The SSH honeypot (2222 by default) listens publicly either way — that is the point of it.
-
-It ends by printing the console URL, username and password (shown once) and running an 18-item self-check.
-
-## Parameters
-
-| Flag | Default | Meaning |
-|---|---|---|
-| `--name <instance>` | `default` | Instance name when running several; dirs, units and logs get a `-<instance>` suffix |
-| `--ssh-port <port>` | `2222` | Port the fake sshd listens on; your real sshd stays put |
-| `--panel-port <port>` | `8092` | Panel backend, bound to `127.0.0.1` only |
-| `--panel-path <path>` | `/honeypot` | Public console path |
-| `--domain <domain/IP/auto/->` | asked interactively | Which existing site to attach to. Domain matches `server_name`, IP attaches by IP, `auto` detects the public IP, `-` means no HTTP |
-| `--ip-port <port>` | `80` | Which port's site catches bare-IP requests |
-| `--vhost <file>` | auto-matched | Point at the nginx site file to edit |
-| `--nginx-main <file>` | auto-detected | When it differs from the system default, `nginx -t` / reload are skipped |
-| `--admin-user` | `admin` | Console username |
-| `--admin-pass` | random | Empty means random; printed once, never stored in clear text |
-| `--no-nginx` | — | Never touch nginx (panel becomes local-only) |
-| `--no-firewall` | — | Skip ipset/iptables auto-banning |
-| `--yes` / `-y` | — | Non-interactive, all defaults; required when piping |
-
-`--domain auto` still edits nginx — it means "no domain, attach by IP", not "no website". Use `-` or `--no-nginx` to leave nginx alone.
+It ends by printing the console URL, username and password (shown once) and running an 18-item self-check: services, ports, banner, panel, login, unauthenticated rejection, the entry through nginx, ipset/iptables rules.
 
 ## Screens
 
@@ -57,22 +31,14 @@ It ends by printing the console URL, username and password (shown once) and runn
 
 Demo data in the screenshot. Eight KPIs, a world map of sources (24H/7D/30D), top countries/cities, an event table with IP geolocation (`▾` copies the IP or looks up its domains); tables become cards on phones.
 
-## Attaching to a site
-
-With `--domain`, it looks for a vhost whose `server_name` matches under BT Panel's `/www/server/panel/vhost/nginx` or plain nginx's `sites-enabled` / `conf.d`, then inserts two includes: a log format inside `http{}` (suffixed per instance) and the decoy locations plus the `/honeypot/` proxy inside the target `server{}`. It backs up to `*.hp-bak-*`, runs `nginx -t`, and rolls back on failure.
-
-Attaching by IP has two preconditions the installer checks: nginx must be what receives that port (envoy or a load balancer in front → use `--no-nginx` and proxy yourself), and that port needs a `default_server` (otherwise bare-IP requests land elsewhere — point `--vhost` at the right file).
-
-With no HTTP at all, reach the console through a tunnel: `ssh -L 8092:127.0.0.1:8092 root@server`, then open `http://127.0.0.1:8092/`.
-
 ## Upgrade / uninstall
 
 Same entry point for all three; no instance name needed — if you have several, they get listed for you:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- uninstall --yes                # uninstall
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes                # uninstall
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
 ```
 
 The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --yes`.
@@ -104,7 +70,7 @@ Append "don't touch nginx" for the SSH honeypot alone. How to install, what to v
 
 ## Version
 
-`1.0.31` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
+`1.0.32` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
 
 ## License
 
