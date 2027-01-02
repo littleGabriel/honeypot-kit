@@ -71,7 +71,7 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 版本
 
-`1.0.32` 精简 README（长段落与历史修复表移出正文，留在 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)）。装到不同机器上踩过的 nginx 兼容坑（宝塔换行写法、备份文件被 include、`client_body_buffer_size` 重复、多实例 log_format 撞名）已在 1.0.15–1.0.19 修完。
+详细变更见 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)。1.0.32 起安装只剩交互式一种，界面按系统 locale 中英双语。
 
 ## 许可
 

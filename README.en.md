@@ -70,7 +70,7 @@ Append "don't touch nginx" for the SSH honeypot alone. How to install, what to v
 
 ## Version
 
-`1.0.32` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
+See [Releases](https://github.com/littleGabriel/honeypot-kit/releases). Since 1.0.32 the interactive installer is the only install path, and its text follows your locale (zh/en).
 
 ## License
 
