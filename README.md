@@ -7,7 +7,7 @@
 
 一条命令装完，不用先下载文件；Debian/Ubuntu 与 CentOS/RHEL 系、宝塔与原生 nginx 都能装。
 
-当前版本 `1.0.23`。  **中文** · [English](README.en.md)
+当前版本 `1.0.24`。  **中文** · [English](README.en.md)
 
 ## 支持的环境
 
@@ -70,13 +70,13 @@ LICENSE             AGPL-3.0
 ### 方式一：一条命令（推荐，不用下载任何文件）
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash
 ```
 
 带参数装上站点（控制台走 `https://你的域名/honeypot/`）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- \
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- \
   --domain www.example.com --ssh-port 2222 --panel-port 8092
 ```
 
@@ -92,10 +92,10 @@ curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0
 
 ```bash
 # 带版本号的离线包（约 96 KB），先校验再解包
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.23.tar.gz
+curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.24.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.23.tar.gz && cd honeypot-kit
+tar xzf honeypot-kit-1.0.24.tar.gz && cd honeypot-kit
 sudo bash install.sh                       # 交互式，逐项问
 # 或
 sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port 8092
@@ -125,13 +125,13 @@ sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port
 
 ### 方式三：交给 AI Agent，一句话部署
 
-把下面这句原样丢给它（Claude Code、Cursor、Codex、豆包这类能执行命令的客户端都行），它会自己装、自己跑自检、把地址和密码交回来：
+把下面这一句丢给能执行命令的客户端（Claude Code、Cursor、Codex、豆包都行），它自己装、自己验、把入口和密码交回来：
 
-> 在这台 Linux 服务器上装 honeypot-kit 蜜罐（假 sshd + HTTP 诱饵 + 自动封禁 + 网页控制台）：执行 `curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- --yes --domain auto`，按它打印的 8 项自检逐条核对，再用 `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8092/` 复验面板、未登录访问 `/honeypot/` 必须是 401；最后把控制台入口、账号、密码、SSH 诱饵端口、`ipset list` 里的封禁条数、云安全组要放行的端口和卸载命令一起列给我。
+> 在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），装完自己验一遍，把控制台地址、账号和密码给我。
 
-只装 SSH 蜜罐、不挂网站的话，把这句里的 `--domain auto` 换成 `--no-nginx`。
+只想要 SSH 蜜罐、不碰 nginx，就在句尾加半句「别动 nginx」。
 
-仓库根目录的 [`AGENTS.md`](AGENTS.md) 是给 Agent 看的安装契约：怎么装、装完必须验哪几项、哪些东西不许碰（生产端口、防火墙、云安全组）、失败怎么回滚。读 `AGENTS.md` 的客户端会自动带上这些约束，不用你在 prompt 里重复交代。
+装法、装完必须验哪几项、哪些东西不许碰（生产端口、防火墙、云安全组）、失败怎么回滚，全写在仓库根的 [`AGENTS.md`](AGENTS.md) 里，Agent 读到就按它走，不用你在 prompt 里重复交代。
 
 ## 挂到已有站点
 
@@ -174,8 +174,8 @@ sudo /opt/honeypot-shop/uninstall.sh --name shop --keep-data  # 保留日志与�
 也可以让安装器代跑（同样不用先下载）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- uninstall --name shop --yes
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- upgrade --name shop
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- uninstall --name shop --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- upgrade --name shop
 ```
 
 用**离线包**装的，在包目录里跑：
@@ -219,6 +219,7 @@ sudo bash uninstall.sh --name shop --keep-data   # 保留日志与状态目录
 | 1.0.17 | 站点自己写了 `client_body_buffer_size` 时，片段再写一遍会让 `nginx -t` 报 `directive is duplicate` 并整体回滚 |
 | 1.0.18 | `log_format honey` 固定名，同机装第二套就撞名；改为带实例名（`honey_default`、`honey_shop`） |
 | 1.0.19 | 内部诱饵 `location = /hp-kit-decoy.html` 在同一站点叠第二套时报 `duplicate location`；路径改为带实例后缀 |
+| 1.0.24 | README 的「交给 AI Agent 一句话部署」压成真正一句话：只说装什么、验一遍、把入口和密码给回来，其余交给 `AGENTS.md` |
 | 1.0.23 | 非交互登录（`ssh host '命令'`）也按「密码已过期」拒绝：先记下它想跑的命令，再回过期告警并以 1 退出；面板上这类事件标注「已提示过期必须改密」 |
 | 1.0.22 | 仓库转为 AGPL-3.0 并补 `LICENSE`、英文版 README（`README.en.md`）、社交预览图；离线包带上许可证与英文说明 |
 | 1.0.21 | 控制台加 logo（罐体+盾+锁的极简标记，内联进页面，不额外发请求），登录页与顶栏共用，favicon 也换掉 |
