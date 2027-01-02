@@ -6,7 +6,7 @@ Drops an invisible honeypot next to a website you already run: a fake sshd that 
 
 One command, no files to download first. Works on Debian/Ubuntu and CentOS/RHEL families, with BT Panel (宝塔) or plain nginx.
 
-Current version `1.0.24`.  [中文](README.md) · **English**
+Current version `1.0.25`.  [中文](README.md) · **English**
 
 ## Supported platforms
 
@@ -69,13 +69,13 @@ LICENSE             AGPL-3.0
 ### Option 1 — one command (recommended, nothing to download first)
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash
 ```
 
 Attach it to a site (console then lives at `https://your-domain/honeypot/`):
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- \
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- \
   --domain www.example.com --ssh-port 2222 --panel-port 8092
 ```
 
@@ -88,10 +88,10 @@ The `.sh` is a self-extracting single file: the whole package (program, pages, d
 
 ```bash
 # versioned tarball (~96 KB), verify first
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.24.tar.gz
+curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.25.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.24.tar.gz && cd honeypot-kit
+tar xzf honeypot-kit-1.0.25.tar.gz && cd honeypot-kit
 sudo bash install.sh                       # interactive
 # or
 sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port 8092
@@ -116,6 +116,28 @@ Paste this one line to an agent that can run commands (Claude Code, Cursor, Code
 Want only the SSH honeypot and nothing touching nginx? Add "don't touch nginx" to the end.
 
 How to install, what must be verified, what must not be touched (production ports, firewalls, cloud security groups) and how to roll back all live in [`AGENTS.md`](AGENTS.md) at the repo root — the agent reads it, so the prompt doesn't have to repeat any of that.
+
+## Parameters
+
+Every flag `install.sh` takes (when piping, pass them as `sudo bash -s -- <flags>`):
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--name <instance>` | `default` | Instance name when running several; directories, units and logs get a `-<instance>` suffix |
+| `--ssh-port <port>` | `2222` | Port the fake sshd listens on; your real sshd stays where it is |
+| `--panel-port <port>` | `8092` | Panel backend port, bound to `127.0.0.1` only |
+| `--panel-path <path>` | `/honeypot` | Public console path (nginx proxies this prefix) |
+| `--domain <domain/IP/auto/->` | asked interactively | Which existing site to attach to. A domain matches `server_name`; an IP attaches by IP; `auto` detects the public IP and attaches by it; `-` means no HTTP at all |
+| `--ip-port <port>` | `80` | Which port's site should catch bare-IP requests (used with IP attachment) |
+| `--vhost <file>` | auto-matched | Point at the nginx site file to edit instead of auto-detecting |
+| `--nginx-main <file>` | auto-detected | nginx main config; when it differs from the system default, `nginx -t` / reload are skipped |
+| `--admin-user <user>` | `admin` | Console username |
+| `--admin-pass <pass>` | random | Console password; empty means random, printed once, never stored in clear text |
+| `--no-nginx` | — | Never touch nginx: SSH honeypot + panel only (panel is local-only, reverse-proxy or tunnel it yourself) |
+| `--no-firewall` | — | Skip ipset/iptables auto-banning |
+| `--yes` / `-y` | — | Non-interactive, all defaults; required when piping or it waits for input |
+
+One trap: `--domain auto` still edits nginx — it means "no domain, attach by IP", not "no website". To leave nginx completely alone, pass `-` or `--no-nginx`.
 
 ## Attaching to an existing site
 
@@ -156,8 +178,8 @@ sudo /opt/honeypot-shop/uninstall.sh --name shop --keep-data  # keep logs and st
 Or let the installer run them for you:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- uninstall --name shop --yes
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- upgrade --name shop
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- uninstall --name shop --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- upgrade --name shop
 ```
 
 From the tarball, run inside the unpacked directory:
@@ -192,7 +214,7 @@ Uninstall removes only what it wrote; nginx edits are cut out precisely by their
 
 ## Changelog
 
-Real-machine issues found across installs, fixed between 1.0.15 and 1.0.24:
+Real-machine issues found across installs, fixed between 1.0.15 and 1.0.25:
 
 | Version | Fix |
 |---|---|
@@ -201,6 +223,7 @@ Real-machine issues found across installs, fixed between 1.0.15 and 1.0.24:
 | 1.0.17 | If the site already sets `client_body_buffer_size`, repeating it in the snippet made `nginx -t` fail with `directive is duplicate` and roll everything back |
 | 1.0.18 | `log_format honey` had a fixed name and clashed with a second instance on the same host; now suffixed per instance (`honey_default`, `honey_shop`) |
 | 1.0.19 | The internal decoy `location = /hp-kit-decoy.html` hit `duplicate location` when a second instance was added to the same site; path now carries the instance suffix |
+| 1.0.25 | README gains a full parameter table (all 13 flags with defaults), and spells out that `--domain auto` still edits nginx — use `-` or `--no-nginx` to leave nginx alone |
 | 1.0.24 | The "hand it to your AI agent" prompt is now literally one sentence: say what to install, verify it, report URL and password — the rest lives in `AGENTS.md` |
 | 1.0.23 | Non-interactive logins (`ssh host 'cmd'`) now get the expired-password refusal too: the attempted command is still recorded, then the client is told to change its password and the session exits 1; the console labels those events as an expired-password notice |
 | 1.0.22 | Repo relicensed AGPL-3.0 with `LICENSE`, English README, social preview; tarball ships the license and the English readme |

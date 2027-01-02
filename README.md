@@ -7,7 +7,7 @@
 
 一条命令装完，不用先下载文件；Debian/Ubuntu 与 CentOS/RHEL 系、宝塔与原生 nginx 都能装。
 
-当前版本 `1.0.24`。  **中文** · [English](README.en.md)
+当前版本 `1.0.25`。  **中文** · [English](README.en.md)
 
 ## 支持的环境
 
@@ -70,13 +70,13 @@ LICENSE             AGPL-3.0
 ### 方式一：一条命令（推荐，不用下载任何文件）
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash
 ```
 
 带参数装上站点（控制台走 `https://你的域名/honeypot/`）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- \
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- \
   --domain www.example.com --ssh-port 2222 --panel-port 8092
 ```
 
@@ -92,10 +92,10 @@ curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0
 
 ```bash
 # 带版本号的离线包（约 96 KB），先校验再解包
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.24.tar.gz
+curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.25.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.24.tar.gz && cd honeypot-kit
+tar xzf honeypot-kit-1.0.25.tar.gz && cd honeypot-kit
 sudo bash install.sh                       # 交互式，逐项问
 # 或
 sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port 8092
@@ -132,6 +132,28 @@ sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port
 只想要 SSH 蜜罐、不碰 nginx，就在句尾加半句「别动 nginx」。
 
 装法、装完必须验哪几项、哪些东西不许碰（生产端口、防火墙、云安全组）、失败怎么回滚，全写在仓库根的 [`AGENTS.md`](AGENTS.md) 里，Agent 读到就按它走，不用你在 prompt 里重复交代。
+
+## 参数
+
+`install.sh` 的全部参数（管道执行时用 `sudo bash -s -- <参数>` 传）：
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `--name <实例>` | `default` | 多套并存时的实例名；目录、服务、日志都带 `-<实例>` 后缀 |
+| `--ssh-port <端口>` | `2222` | 假 sshd 监听端口，真 sshd 不用动 |
+| `--panel-port <端口>` | `8092` | 面板后端端口，只监听 `127.0.0.1` |
+| `--panel-path <路径>` | `/honeypot` | 控制台对外路径（nginx 反代到这个前缀） |
+| `--domain <域名/IP/auto/->` | 交互时问 | 蜜罐挂到哪个已有站点。填域名按 `server_name` 匹配；填 IP 按 IP 挂；`auto` 自动探测公网 IP 按 IP 挂；填 `-` 等于不挂 HTTP |
+| `--ip-port <端口>` | `80` | 裸 IP 请求落到哪个监听端口的站点（配合 IP 挂载用） |
+| `--vhost <文件>` | 自动匹配 | 直接指定要改的 nginx 站点配置文件，跳过自动探测 |
+| `--nginx-main <文件>` | 自动探测 | nginx 主配置位置；与你系统默认不一致时不做 `nginx -t` / reload |
+| `--admin-user <账号>` | `admin` | 控制台账号 |
+| `--admin-pass <密码>` | 随机生成 | 控制台密码；留空则随机，只打印一次，不落明文 |
+| `--no-nginx` | — | 完全不碰 nginx：只装假 sshd + 面板（面板只有本机可达，需自己反代或隧道） |
+| `--no-firewall` | — | 不装 ipset/iptables 自动封禁 |
+| `--yes` / `-y` | — | 非交互，全部用默认值；管道执行必须带，否则卡在提问 |
+
+一个容易踩的点：`--domain auto` 仍然会改 nginx——它只是「没有域名时按 IP 挂」，不是「不挂网站」。要完全不碰 nginx 就填 `-` 或用 `--no-nginx`。
 
 ## 挂到已有站点
 
@@ -174,8 +196,8 @@ sudo /opt/honeypot-shop/uninstall.sh --name shop --keep-data  # 保留日志与�
 也可以让安装器代跑（同样不用先下载）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- uninstall --name shop --yes
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.24.sh | sudo bash -s -- upgrade --name shop
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- uninstall --name shop --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.25.sh | sudo bash -s -- upgrade --name shop
 ```
 
 用**离线包**装的，在包目录里跑：
@@ -219,6 +241,7 @@ sudo bash uninstall.sh --name shop --keep-data   # 保留日志与状态目录
 | 1.0.17 | 站点自己写了 `client_body_buffer_size` 时，片段再写一遍会让 `nginx -t` 报 `directive is duplicate` 并整体回滚 |
 | 1.0.18 | `log_format honey` 固定名，同机装第二套就撞名；改为带实例名（`honey_default`、`honey_shop`） |
 | 1.0.19 | 内部诱饵 `location = /hp-kit-decoy.html` 在同一站点叠第二套时报 `duplicate location`；路径改为带实例后缀 |
+| 1.0.25 | README 补回完整的参数表（13 个参数 + 默认值），并写清 `--domain auto` 仍会改 nginx、要完全不挂网站用 `-` 或 `--no-nginx` |
 | 1.0.24 | README 的「交给 AI Agent 一句话部署」压成真正一句话：只说装什么、验一遍、把入口和密码给回来，其余交给 `AGENTS.md` |
 | 1.0.23 | 非交互登录（`ssh host '命令'`）也按「密码已过期」拒绝：先记下它想跑的命令，再回过期告警并以 1 退出；面板上这类事件标注「已提示过期必须改密」 |
 | 1.0.22 | 仓库转为 AGPL-3.0 并补 `LICENSE`、英文版 README（`README.en.md`）、社交预览图；离线包带上许可证与英文说明 |
