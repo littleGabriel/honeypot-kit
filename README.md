@@ -15,13 +15,12 @@
 curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-一句装完，全程交互：实例名、SSH 端口、控制台端口与路径、挂到哪个域名（回车＝自动探测公网 IP 按 IP 挂；填 `-` ＝不挂 HTTP）。
+一句装完，全程交互：实例名、SSH 端口、控制台端口与路径、挂载位置。
 
 **访问范围先说清楚，免得装完才发现打不开：**
 
 - 挂到站点（默认，回车自动按 IP 挂）：控制台**外网可访问**，`http://IP/honeypot/` 或 `https://域名/honeypot/`
 - 域名填 `-`：**只能本机**，面板只绑 `127.0.0.1:8092`；外网要看控制台得开隧道 `ssh -L 8092:127.0.0.1:8092 root@服务器`
-- SSH 蜜罐（默认 2222）两种装法都对外监听，它本来就等着陌生人来连
 
 装完打印控制台地址、账号、密码（只出现一次），并自检 18 项：服务、端口、banner、面板、登录、未登录拦截、入口经 nginx 可达、ipset/iptables。
 
@@ -76,7 +75,7 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 把下面整段复制给 Agent：
 
 ```
-在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），装完自己验一遍，把控制台地址、账号和密码给我。
+在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），端口和挂载位置都用默认值，装完自己验一遍，把控制台地址、账号和密码给我。
 ```
 
 只要假 sshd、不要 HTTP 诱饵也不让它改 nginx，就在句尾补一句「别动我的 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。

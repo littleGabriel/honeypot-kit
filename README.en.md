@@ -15,13 +15,12 @@ Current version `1.0.32`  ·  [中文](README.md) · **English**
 curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-One line, fully interactive: instance name, SSH port, console port and path, which domain to mount under (Enter = auto-detect the public IP and mount by IP; `-` = no HTTP).
+One line, fully interactive: instance name, SSH port, console port and path, and where to mount it.
 
 **Reachability, before you hit a dead URL:**
 
 - Mounted on a site (default, Enter mounts by IP): the console is **reachable from the internet** — `http://IP/honeypot/` or `https://domain/honeypot/`
 - Domain set to `-`: **local only** — the panel binds `127.0.0.1:8092`; tunnel in with `ssh -L 8092:127.0.0.1:8092 root@server`
-- The SSH honeypot (2222 by default) listens publicly either way — that is the point of it
 
 It ends by printing the console URL, username and password (shown once) and running an 18-item self-check: services, ports, banner, panel, login, unauthenticated rejection, the entry through nginx, ipset/iptables rules.
 
@@ -75,7 +74,7 @@ The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --
 Copy this whole block to the agent:
 
 ```
-Install honeypot-kit on this server (one-command honeypot, https://github.com/littleGabriel/honeypot-kit), verify it yourself once it's up, and give me the console URL, username and password.
+Install honeypot-kit on this server (one-command honeypot, https://github.com/littleGabriel/honeypot-kit), use the default ports and mount point, verify it yourself once it's up, and give me the console URL, username and password.
 ```
 
 Want the fake sshd only — no HTTP decoy, nginx left alone — append "don't touch my nginx". How to install, what to verify, what not to touch and how to roll back all live in [`AGENTS.md`](AGENTS.md).
