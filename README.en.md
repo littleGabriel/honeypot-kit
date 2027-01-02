@@ -7,22 +7,22 @@ No Docker, no extra box, no touching your existing vhosts.
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT Panel](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
 
-Current version `1.0.26`  ·  [中文](README.md) · **English**
+Current version `1.0.28`  ·  [中文](README.md) · **English**
 
 ## Install
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.26.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash
 ```
 
 A self-extracting single file: code, pages and decoys are embedded, the temp dir is removed afterwards, nothing else is downloaded. Piping means all defaults; use the tarball below to answer prompts.
 
 ```bash
 # versioned tarball (~100 KB), interactive
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.26.tar.gz
+curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.27.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.26.tar.gz && cd honeypot-kit && sudo bash install.sh
+tar xzf honeypot-kit-1.0.27.tar.gz && cd honeypot-kit && sudo bash install.sh
 ```
 
 It ends by printing the console URL, username and password (shown once) and running an 18-item self-check: services, ports, banner, panel, login, unauthenticated rejection, the entry through nginx, ipset/iptables rules.
@@ -63,13 +63,15 @@ With no HTTP at all, reach the console through a tunnel: `ssh -L 8092:127.0.0.1:
 
 ## Upgrade / uninstall
 
+Same entry point for all three; no instance name needed — if you have several, they get listed for you:
+
 ```bash
-sudo /opt/honeypot/uninstall.sh --yes                          # default instance
-sudo /opt/honeypot-shop/uninstall.sh --name shop --keep-data    # named instance, keep logs and state
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.26.sh | sudo bash -s -- upgrade --name shop
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- uninstall --yes                # uninstall
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.28.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
 ```
 
-If the instance dir has no uninstall script (installed by an older build), let the installer do it: `curl … | sudo bash -s -- uninstall --name shop --keep-data --yes`. nginx edits are removed by their `#honeypot-kit` markers, so nothing of yours is touched.
+The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --yes`.
 
 ## Safety boundaries
 
@@ -94,7 +96,7 @@ Append "don't touch nginx" for the SSH honeypot alone. How to install, what to v
 
 ## Version
 
-`1.0.26` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
+`1.0.28` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
 
 ## License
 

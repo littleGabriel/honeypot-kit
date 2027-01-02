@@ -4,12 +4,13 @@
 set -uo pipefail
 
 INST="default"
+INST_SET=0
 KEEP=0
 YES=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --name) INST="$2"; shift 2 ;;
-    --name=*) INST="${1#*=}"; shift ;;
+    --name) INST="${2:-}"; INST_SET=1; shift 2 ;;
+    --name=*) INST="${1#*=}"; INST_SET=1; shift ;;
     --keep-data) KEEP=1; shift ;;
     --yes|-y) YES=1; shift ;;
     -h|--help) echo "用法: uninstall.sh [--name 实例] [--keep-data] [--yes]"; exit 0 ;;
@@ -18,6 +19,24 @@ while [ $# -gt 0 ]; do
 done
 
 [ "$(id -u)" = "0" ] || { echo "请用 root 运行"; exit 1; }
+
+# 没指定 --name 就自己找已安装的实例，省得记实例名
+if [ "$INST_SET" != "1" ]; then
+  found=$(ls -1 /etc/honeypot/*.json 2>/dev/null | sed 's#.*/##' | grep -v '\.user\.json$' | sed 's#\.json$##' | sort)
+  n=$(printf '%s\n' "$found" | grep -c . || true)
+  if [ "$n" = "1" ]; then
+    INST="$found"; echo "已找到实例：$INST"
+  elif [ "$n" = "0" ]; then
+    echo "没找到已安装的实例（/etc/honeypot/ 下没有配置）。"
+    echo "残留目录："; ls -d /opt/honeypot* 2>/dev/null || echo "  无"
+    exit 1
+  else
+    echo "装了多套，请用 --name 指定要卸哪一套："
+    printf '  %s\n' $found
+    echo "例：sudo bash uninstall.sh --name ${found%%$'\n'*} --yes"
+    exit 1
+  fi
+fi
 
 if [ "$INST" = "default" ]; then SUF=""; else SUF="-$INST"; fi
 DIR="/opt/honeypot$SUF"

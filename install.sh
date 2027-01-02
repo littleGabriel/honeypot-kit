@@ -869,7 +869,7 @@ done
 step "完成"
 say "  实例        : $INST"
 say "  安装目录    : $DIR"
-say "  卸载命令    : $DIR/uninstall.sh --name $INST --yes"
+say "  卸载命令    : bash $DIR/uninstall.sh --yes"
 say "  SSH 蜜罐    : 0.0.0.0:$SSH_PORT"
 say "  控制台后端  : $PANEL_BIND:$PANEL_PORT"
 if [ -n "$DOMAIN" ] && [ "$WITH_NGINX" != "no" ]; then
