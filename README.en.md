@@ -6,12 +6,12 @@ A honeypot that sits next to the site you already run: a fake sshd to harvest br
 No Docker, no extra box, no touching your existing vhosts.
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![Mint](https://img.shields.io/badge/Linux_Mint-87CF3E?style=flat-square&logo=linuxmint&logoColor=white) ![RPi](https://img.shields.io/badge/Raspberry_Pi_OS-C51A4A?style=flat-square&logo=raspberrypi&logoColor=white) ![Deepin](https://img.shields.io/badge/Deepin-333333?style=flat-square&logo=deepin&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![Rocky](https://img.shields.io/badge/Rocky_Linux-10B981?style=flat-square&logo=rockylinux&logoColor=white) ![Alma](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![Fedora](https://img.shields.io/badge/Fedora-51A2DA?style=flat-square&logo=fedora&logoColor=white) ![RHEL](https://img.shields.io/badge/RHEL-EE0000?style=flat-square&logo=redhat&logoColor=white) ![AliyunLinux](https://img.shields.io/badge/Alibaba_Cloud_Linux-FF6A00?style=flat-square&logo=alibabacloud&logoColor=white) ![openEuler](https://img.shields.io/badge/openEuler-555555?style=flat-square) ![Anolis](https://img.shields.io/badge/Anolis-555555?style=flat-square) ![Kylin](https://img.shields.io/badge/Kylin-555555?style=flat-square) ![UOS](https://img.shields.io/badge/UOS-555555?style=flat-square) ![TencentOS](https://img.shields.io/badge/TencentOS-555555?style=flat-square) ![EulerOS](https://img.shields.io/badge/EulerOS-555555?style=flat-square) ![Kali](https://img.shields.io/badge/Kali-555555?style=flat-square) ![Armbian](https://img.shields.io/badge/Armbian-555555?style=flat-square) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
-Current version `1.0.33`  ·  [中文](README.md) · **English**
+Current version `1.0.32`  ·  [中文](README.md) · **English**
 
 ## Install
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.33.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
 One line, fully interactive: instance name, SSH port, console port and path, and where to mount it.
@@ -36,19 +36,19 @@ One entry point for all three; no instance name needed — if you have several, 
 Uninstall:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.33.sh | sudo bash -s -- uninstall --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --yes
 ```
 
 Uninstall but keep logs and state:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.33.sh | sudo bash -s -- uninstall --keep-data --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- uninstall --keep-data --yes
 ```
 
 Upgrade the program, config and logs untouched:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.33.sh | sudo bash -s -- upgrade
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.32.sh | sudo bash -s -- upgrade
 ```
 
 The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --yes`.
