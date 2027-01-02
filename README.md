@@ -72,13 +72,25 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 交给 AI Agent
 
-把下面整段复制给 Agent：
+**装**（整段复制）：
 
 ```
 在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），端口和挂载位置都用默认值，装完自己验一遍，把控制台地址、账号和密码给我。
 ```
 
-只要假 sshd、不要 HTTP 诱饵也不让它改 nginx，就在句尾补一句「别动我的 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。
+**升级**：
+
+```
+把这台服务器上的 honeypot-kit（https://github.com/littleGabriel/honeypot-kit）升到最新版，配置、日志和账号都别动，升完自己验一遍。
+```
+
+**卸载**：
+
+```
+把这台服务器上的 honeypot-kit（https://github.com/littleGabriel/honeypot-kit）卸掉，日志和封禁记录留着，卸完检查还有没有残留。
+```
+
+只要假 sshd、不要 HTTP 诱饵也不让它改 nginx，就在装的那句末尾补一句「别动我的 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。
 
 ## 版本
 

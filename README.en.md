@@ -71,13 +71,25 @@ The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --
 
 ## Hand it to an AI agent
 
-Copy this whole block to the agent:
+**Install** (copy the whole block):
 
 ```
 Install honeypot-kit on this server (one-command honeypot, https://github.com/littleGabriel/honeypot-kit), use the default ports and mount point, verify it yourself once it's up, and give me the console URL, username and password.
 ```
 
-Want the fake sshd only — no HTTP decoy, nginx left alone — append "don't touch my nginx". How to install, what to verify, what not to touch and how to roll back all live in [`AGENTS.md`](AGENTS.md).
+**Upgrade**:
+
+```
+Upgrade honeypot-kit on this server (https://github.com/littleGabriel/honeypot-kit) to the latest release; leave config, logs and the account untouched; verify it yourself afterwards.
+```
+
+**Uninstall**:
+
+```
+Uninstall honeypot-kit from this server (https://github.com/littleGabriel/honeypot-kit), keep the logs and ban records, and check for leftovers when you are done.
+```
+
+Want the fake sshd only — no HTTP decoy, nginx left alone — append "don't touch my nginx" to the install block. How to install, what to verify, what not to touch and how to roll back all live in [`AGENTS.md`](AGENTS.md).
 
 ## Version
 
