@@ -7,12 +7,12 @@ No Docker, no extra box, no touching your existing vhosts.
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT Panel](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
 
-Current version `1.0.30`  ·  [中文](README.md) · **English**
+Current version `1.0.31`  ·  [中文](README.md) · **English**
 
 ## Install
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash
 ```
 
 One line, all defaults (SSH honeypot 2222, panel 127.0.0.1:8092, mounted at `/honeypot/` of the current site). A self-extracting single file: code, pages and decoys are embedded, nothing else is downloaded.
@@ -20,8 +20,14 @@ One line, all defaults (SSH honeypot 2222, panel 127.0.0.1:8092, mounted at `/ho
 To set ports/domain one by one (it asks), use the tarball — also one line:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.30.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.31.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
+
+**Reachability depends on which one you run:**
+
+- The two commands above (no `--no-nginx`): the console is mounted through nginx and is **reachable from the internet** — `http://IP/honeypot/` or `https://domain/honeypot/`.
+- With `--no-nginx` (or `-` at the domain prompt): **local only** — the panel binds `127.0.0.1:8092`; from outside, tunnel in with `ssh -L 8092:127.0.0.1:8092 root@server` and open `http://127.0.0.1:8092/`.
+- The SSH honeypot (2222 by default) listens publicly either way — that is the point of it.
 
 It ends by printing the console URL, username and password (shown once) and running an 18-item self-check.
 
@@ -64,9 +70,9 @@ With no HTTP at all, reach the console through a tunnel: `ssh -L 8092:127.0.0.1:
 Same entry point for all three; no instance name needed — if you have several, they get listed for you:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- uninstall --yes                # uninstall
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- uninstall --yes                # uninstall
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- uninstall --keep-data --yes    # uninstall, keep logs and state
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.31.sh | sudo bash -s -- upgrade                        # upgrade, config and logs untouched
 ```
 
 The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --yes`.
@@ -98,7 +104,7 @@ Append "don't touch nginx" for the SSH honeypot alone. How to install, what to v
 
 ## Version
 
-`1.0.30` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
+`1.0.31` trims this README (long paragraphs and the historical fix table moved to [Releases](https://github.com/littleGabriel/honeypot-kit/releases)). Real-machine nginx issues (BT Panel's newline brace style, backup files matched by `include`, duplicate `client_body_buffer_size`, clashing `log_format`) were fixed across 1.0.15–1.0.19.
 
 ## License
 
