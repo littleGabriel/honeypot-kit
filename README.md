@@ -7,26 +7,23 @@
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![CentOS](https://img.shields.io/badge/CentOS-262577?style=flat-square&logo=centos&logoColor=white) ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![BT Panel](https://img.shields.io/badge/BT_Panel-555555?style=flat-square)
 
-当前版本 `1.0.29`  ·  **中文** · [English](README.en.md)
+当前版本 `1.0.30`  ·  **中文** · [English](README.en.md)
 
 ## 安装
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash
 ```
 
-自解压单文件：程序、页面、诱饵全在脚本里，装完即弃临时目录，不额外下载任何东西。
-管道执行等于全部用默认值；要逐项改端口/域名，用下面的离线包。
+一行装完，全默认值（SSH 蜜罐 2222、面板 127.0.0.1:8092、挂到当前站点的 `/honeypot/`）。自解压单文件，程序、页面、诱饵都在脚本里，不额外下载任何东西。
+
+要逐项改端口/域名（会交互提问），用离线包，也是一句：
 
 ```bash
-# 带版本号离线包（约 100 KB），可交互
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.27.tar.gz
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.27.tar.gz && cd honeypot-kit && sudo bash install.sh
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.30.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-装完打印控制台地址、账号、密码（密码只出现一次），并自检 18 项：服务、端口、banner、面板、登录、未登录拦截、入口经 nginx 可达、ipset/iptables。
+装完打印控制台地址、账号、密码（只出现一次），并自检 18 项。
 
 ## 参数
 
@@ -67,9 +64,9 @@ tar xzf honeypot-kit-1.0.27.tar.gz && cd honeypot-kit && sudo bash install.sh
 三条命令都是同一个入口，不用记实例名（装了多套时会列出名字，加 `--name` 即可）：
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- uninstall --yes                # 卸载
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- uninstall --keep-data --yes    # 卸载，保留日志与状态
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.29.sh | sudo bash -s -- upgrade                        # 升级程序，配置和日志不动
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- uninstall --yes                # 卸载
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- uninstall --keep-data --yes    # 卸载，保留日志与状态
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.30.sh | sudo bash -s -- upgrade                        # 升级程序，配置和日志不动
 ```
 
 装好之后也可以直接跑本地脚本，效果一样：`sudo bash /opt/honeypot/uninstall.sh --yes`。
@@ -102,7 +99,7 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 版本
 
-`1.0.29` 精简 README（长段落与历史修复表移出正文，留在 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)）。装到不同机器上踩过的 nginx 兼容坑（宝塔换行写法、备份文件被 include、`client_body_buffer_size` 重复、多实例 log_format 撞名）已在 1.0.15–1.0.19 修完。
+`1.0.30` 精简 README（长段落与历史修复表移出正文，留在 [Releases](https://github.com/littleGabriel/honeypot-kit/releases)）。装到不同机器上踩过的 nginx 兼容坑（宝塔换行写法、备份文件被 include、`client_body_buffer_size` 重复、多实例 log_format 撞名）已在 1.0.15–1.0.19 修完。
 
 ## 许可
 
