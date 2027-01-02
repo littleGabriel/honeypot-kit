@@ -352,13 +352,22 @@ def handle(sock, ip, ver):
         if si.exec_cmd is not None:
             sid = new_sid()
             uname = si.user
-            out, _, _ = respond(si.exec_cmd, '/root')
+            logev('exec', ip=ip, user=si.user, sid=sid, cmd=si.exec_cmd[:400], client=ver)
+            # 非交互（ssh host '命令'）与真机「密码已过期」表现一致：先记下它想执行的命令，
+            # 再回一条过期告警并以 1 退出，不给命令输出——逼它改走交互登录改密。
             try:
-                chan.send(out.replace('\r\n', '\n'))
-                chan.send_exit_status(0)
+                chan.send('WARNING: Your password has expired.\r\n'
+                          'You must change your password now and login again!\r\n')
+                logev('passwd', ip=ip, user=si.user, sid=sid, stage='expired', passwd='')
+                chan.send_exit_status(1)
+                # 先把告警和退出码送出去再关，否则客户端只看到 connection reset
+                try:
+                    chan.send_eof()
+                except Exception:
+                    pass
+                time.sleep(0.4)
             except Exception:
                 pass
-            logev('exec', ip=ip, user=si.user, sid=sid, cmd=si.exec_cmd[:400], client=ver)
             try:
                 chan.close()
             except Exception:

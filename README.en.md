@@ -6,7 +6,7 @@ Drops an invisible honeypot next to a website you already run: a fake sshd that 
 
 One command, no files to download first. Works on Debian/Ubuntu and CentOS/RHEL families, with BT Panel (宝塔) or plain nginx.
 
-Current version `1.0.22`.  [中文](README.md) · **English**
+Current version `1.0.23`.  [中文](README.md) · **English**
 
 ## Supported platforms
 
@@ -36,7 +36,7 @@ Dashboard shown with demo data. Tables collapse into cards on phones.
 
 | Component | Behaviour | Default |
 |---|---|---|
-| SSH honeypot | Fake sshd (OpenSSH banner), accepts every login, logs username/password/commands/download URLs, then fakes a "password expired" prompt to bait a new password | `0.0.0.0:2222` |
+| SSH honeypot | Fake sshd (OpenSSH banner), accepts every login, logs username/password/commands/download URLs, then fakes a "password expired" prompt to bait a new password (interactive logins are walked through it; non-interactive one-shot clients are refused with exit status 1, like the real thing) | `0.0.0.0:2222` |
 | HTTP decoys | nginx snippet: `.env`, `wp-login.php`, `phpmyadmin`, backup-file probes all hit a fake login page and get logged | inside site 80/443 |
 | Auto-ban | Same IP 3 hits in 7 days → ipset ban for 6 hours, own iptables jump, loopback and private ranges never banned | every 2 min |
 | Console | Standalone page + API, PBKDF2 login, events / geolocation / behaviour / password traps, world map, manual ban and unban, switches, log purge | `127.0.0.1:8092` |
@@ -69,13 +69,13 @@ LICENSE             AGPL-3.0
 ### Option 1 — one command (recommended, nothing to download first)
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.22.sh | sudo bash
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash
 ```
 
 Attach it to a site (console then lives at `https://your-domain/honeypot/`):
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.22.sh | sudo bash -s -- \
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- \
   --domain www.example.com --ssh-port 2222 --panel-port 8092
 ```
 
@@ -88,10 +88,10 @@ The `.sh` is a self-extracting single file: the whole package (program, pages, d
 
 ```bash
 # versioned tarball (~96 KB), verify first
-curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.22.tar.gz
+curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.23.tar.gz
 curl -fsSLO https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf honeypot-kit-1.0.22.tar.gz && cd honeypot-kit
+tar xzf honeypot-kit-1.0.23.tar.gz && cd honeypot-kit
 sudo bash install.sh                       # interactive
 # or
 sudo bash install.sh --yes --domain www.example.com --ssh-port 2222 --panel-port 8092
@@ -111,7 +111,7 @@ The self-check also covers **port reachability**: it reads firewalld / ufw / ipt
 
 Paste this to an agent that can run commands (Claude Code, Cursor, Codex, and so on). It installs, runs the self-check, and hands back the URL and password:
 
-> Install honeypot-kit (fake sshd + HTTP decoys + auto-ban + web console) on this Linux server: run `curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.22.sh | sudo bash -s -- --yes --domain auto`, then walk through the eight self-check lines it prints, re-verify the panel with `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8092/`, confirm unauthenticated access to `/honeypot/` returns 401, and finally report the console URL, username, password, SSH honeypot port, the ban count from `ipset list`, the ports that need opening in the cloud security group, and the uninstall command.
+> Install honeypot-kit (fake sshd + HTTP decoys + auto-ban + web console) on this Linux server: run `curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- --yes --domain auto`, then walk through the eight self-check lines it prints, re-verify the panel with `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8092/`, confirm unauthenticated access to `/honeypot/` returns 401, and finally report the console URL, username, password, SSH honeypot port, the ban count from `ipset list`, the ports that need opening in the cloud security group, and the uninstall command.
 
 For the SSH honeypot only, with no site attached, replace `--domain auto` with `--no-nginx`.
 
@@ -156,8 +156,8 @@ sudo /opt/honeypot-shop/uninstall.sh --name shop --keep-data  # keep logs and st
 Or let the installer run them for you:
 
 ```bash
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.22.sh | sudo bash -s -- uninstall --name shop --yes
-curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.22.sh | sudo bash -s -- upgrade --name shop
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- uninstall --name shop --yes
+curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/hp-install-1.0.23.sh | sudo bash -s -- upgrade --name shop
 ```
 
 From the tarball, run inside the unpacked directory:
@@ -192,7 +192,7 @@ Uninstall removes only what it wrote; nginx edits are cut out precisely by their
 
 ## Changelog
 
-Real-machine issues found across installs, fixed between 1.0.15 and 1.0.22:
+Real-machine issues found across installs, fixed between 1.0.15 and 1.0.23:
 
 | Version | Fix |
 |---|---|
@@ -201,6 +201,7 @@ Real-machine issues found across installs, fixed between 1.0.15 and 1.0.22:
 | 1.0.17 | If the site already sets `client_body_buffer_size`, repeating it in the snippet made `nginx -t` fail with `directive is duplicate` and roll everything back |
 | 1.0.18 | `log_format honey` had a fixed name and clashed with a second instance on the same host; now suffixed per instance (`honey_default`, `honey_shop`) |
 | 1.0.19 | The internal decoy `location = /hp-kit-decoy.html` hit `duplicate location` when a second instance was added to the same site; path now carries the instance suffix |
+| 1.0.23 | Non-interactive logins (`ssh host 'cmd'`) now get the expired-password refusal too: the attempted command is still recorded, then the client is told to change its password and the session exits 1; the console labels those events as an expired-password notice |
 | 1.0.22 | Repo relicensed AGPL-3.0 with `LICENSE`, English README, social preview; tarball ships the license and the English readme |
 | 1.0.21 | Console logo (minimal jar + shield + lock mark, inlined into the page so it costs no request), shared by login page and header, favicon replaced |
 | 1.0.20 | Console rebuilt as a black-background, phosphor-green terminal UI; added the world map of source IPs (country/city/count, 24H·7D·30D, hourly bars); geolocation now carries country code and lat/lon with fallbacks from ip-api to ipwho.is to ipinfo.io; fixed a missing `ThreadPoolExecutor` import that left geolocation stuck on `-` |

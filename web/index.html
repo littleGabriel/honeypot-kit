@@ -593,7 +593,7 @@
     var pws = s.pwds || [];
     if (pws.length) {
       h += '<div class="muted" style="font-size:12px;margin-top:8px">改密尝试（' + pws.length + ' 次）</div>' +
-        pws.map(function (p) { return '<div class="mono" style="font-size:12px">' + (p.stage === 'new' ? '设为' : '复核') + '：' + esc(p.passwd || '') + '</div>'; }).join('');
+        pws.map(function (p) { return '<div class="mono" style="font-size:12px">' + (p.stage === 'new' ? '设为' : (p.stage === 'confirm' ? '复核' : '已提示过期必须改密')) + (p.passwd ? '：' + esc(p.passwd) : '') + '</div>'; }).join('');
     }
     if (!h) h = '<div class="muted" style="font-size:12px;margin-top:6px">没有命令记录</div>';
     return h;
