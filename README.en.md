@@ -70,10 +70,10 @@ The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --
 
 ## FAQ
 
-**Console 404**: the self-check names the cause — usually the detected IP isn't the one you browse from (NAT/proxy); rerun with `--domain <your public IP>`.
-**Console 502**: find who returned it — `systemctl status honeypot-panel`, and whether `/var/log/nginx/access.log` has your request at all.
-**Port 2222 unreachable**: after the local firewall is opened, the cloud security group is still missing an inbound rule.
-**Logs stop growing**: check permissions and disk on `/var/log/honeypot*/sshpot.log`; to clear, use the console button — it restarts the honeypot for you.
+1. **Console 404**: the self-check names the cause — usually the detected IP isn't the one you browse from (NAT/proxy); rerun with `--domain <your public IP>`.
+2. **Console 502**: find who returned it — `systemctl status honeypot-panel`, and whether `/var/log/nginx/access.log` has your request at all.
+3. **Port 2222 unreachable**: after the local firewall is opened, the cloud security group is still missing an inbound rule.
+4. **Logs stop growing**: check permissions and disk on `/var/log/honeypot*/sshpot.log`; to clear, use the console button — it restarts the honeypot for you.
 
 ## Hand it to an AI agent
 

@@ -71,10 +71,10 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 常见问题
 
-**控制台 404**：自检会说明原因，多半是检测到的 IP 不是你在用的 IP（机器经 NAT/代理出网），用 `--domain 你的公网IP` 重跑。
-**控制台 502**：先看是面板还是你的代理返回的——`systemctl status honeypot-panel`、`/var/log/nginx/access.log` 有没有你这次请求。
-**外网连不上 2222**：本地防火墙放行后仍不通，就是云安全组没开入方向。
-**日志不增长**：看 `/var/log/honeypot*/sshpot.log` 权限与磁盘；清空请用控制台的「清空 SSH 日志」，它会顺带重启蜜罐。
+1. **控制台 404**：自检会说明原因，多半是检测到的 IP 不是你在用的 IP（机器经 NAT/代理出网），用 `--domain 你的公网IP` 重跑。
+2. **控制台 502**：先看是面板还是你的代理返回的——`systemctl status honeypot-panel`、`/var/log/nginx/access.log` 有没有你这次请求。
+3. **外网连不上 2222**：本地防火墙放行后仍不通，就是云安全组没开入方向。
+4. **日志不增长**：看 `/var/log/honeypot*/sshpot.log` 权限与磁盘；清空请用控制台的「清空 SSH 日志」，它会顺带重启蜜罐。
 
 ## 交给 AI Agent
 
