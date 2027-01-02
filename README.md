@@ -15,7 +15,7 @@
 curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-一句装完，全程交互：实例名、SSH 端口、控制台端口与路径、挂到哪个域名（回车＝自动探测公网 IP 按 IP 挂；填 `-` ＝不挂 HTTP）。界面语言跟随系统 locale，英文机器自动出英文；想强制就加 `--lang en`。
+一句装完，全程交互：实例名、SSH 端口、控制台端口与路径、挂到哪个域名（回车＝自动探测公网 IP 按 IP 挂；填 `-` ＝不挂 HTTP）。
 
 **访问范围先说清楚，免得装完才发现打不开：**
 
@@ -67,7 +67,7 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），装完自己验一遍，把控制台地址、账号和密码给我。
 ```
 
-只装 SSH 蜜罐就在句尾加「别动 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。
+只要假 sshd、不要 HTTP 诱饵也不让它改 nginx，就在句尾补一句「别动我的 nginx」。装法、必验项、禁区、回滚都在 [`AGENTS.md`](AGENTS.md)。
 
 ## 版本
 

@@ -15,7 +15,7 @@ Current version `1.0.32`  ·  [中文](README.md) · **English**
 curl -fsSL https://honeypot-kit-dist.oss-cn-hongkong.aliyuncs.com/honeypot-kit-1.0.32.tar.gz | tar xz && sudo bash honeypot-kit/install.sh
 ```
 
-One line, fully interactive: instance name, SSH port, console port and path, which domain to mount under (Enter = auto-detect the public IP and mount by IP; `-` = no HTTP). Text follows your system locale — English hosts get English; force it with `--lang en`.
+One line, fully interactive: instance name, SSH port, console port and path, which domain to mount under (Enter = auto-detect the public IP and mount by IP; `-` = no HTTP).
 
 **Reachability, before you hit a dead URL:**
 
@@ -66,7 +66,7 @@ Copy this whole block to the agent:
 Install honeypot-kit on this server (one-command honeypot, https://github.com/littleGabriel/honeypot-kit), verify it yourself once it's up, and give me the console URL, username and password.
 ```
 
-Append "don't touch nginx" for the SSH honeypot alone. How to install, what to verify, what not to touch and how to roll back all live in [`AGENTS.md`](AGENTS.md).
+Want the fake sshd only — no HTTP decoy, nginx left alone — append "don't touch my nginx". How to install, what to verify, what not to touch and how to roll back all live in [`AGENTS.md`](AGENTS.md).
 
 ## Version
 
