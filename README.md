@@ -72,7 +72,7 @@ nginx 改动按 `#honeypot-kit` 标记精确摘除，只删自己写的东西。
 
 ## 交给 AI Agent
 
-**装**（整段复制）：
+**安装**：
 
 ```
 在这台服务器上装一下 honeypot-kit（蜜罐一键安装包，https://github.com/littleGabriel/honeypot-kit），端口和挂载位置都用默认值，装完自己验一遍，把控制台地址、账号和密码给我。

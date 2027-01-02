@@ -71,7 +71,7 @@ The local script does exactly the same: `sudo bash /opt/honeypot/uninstall.sh --
 
 ## Hand it to an AI agent
 
-**Install** (copy the whole block):
+**Install**:
 
 ```
 Install honeypot-kit on this server (one-command honeypot, https://github.com/littleGabriel/honeypot-kit), use the default ports and mount point, verify it yourself once it's up, and give me the console URL, username and password.
