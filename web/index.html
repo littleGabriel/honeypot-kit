@@ -362,6 +362,7 @@
   <button data-a="site">打开该 IP 站点</button>
   <button data-a="same">查同 IP 站点</button>
   <button data-a="shodan">Shodan 查询</button>
+  <button data-a="sitecheck">SiteCheck 查询</button>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -424,6 +425,8 @@
         window.open('https://rapiddns.io/sameip/' + menuIp + '?full=1', '_blank');
       } else if (a === 'shodan') {
         window.open('https://www.shodan.io/host/' + menuIp, '_blank');
+      } else if (a === 'sitecheck') {
+        window.open('https://ht.shirone.cn/?target=' + encodeURIComponent(menuIp), '_blank');
       }
       closeMenu(); return;
     }
